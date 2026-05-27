@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Slider</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        #image-container {
+            width: 500px;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #image-container img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
+        }
+
+        #image-container img.active {
+            opacity: 1;
+        }
+
+        #buttonContainer {
+            display: flex;
+            justify-content: center;
+            position: absolute;
+            bottom: 20px;
+            width:100000000px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: orange;
+            border: none;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="image-container">
+    <img src="Photo1.png" alt="Image 1" class="active">
+    <img src="Photo2.png" alt="Image 2">
+    <img src="Photo3.png" alt="Image 3">
+</div>
+
+<div class="container"> 
+    <h1>Document Links</h1> 
+    <div class="grid">
+        <a href="MMLBY+GR+dt.+03.07.2024.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>MMLBY GR Dt. 03.07.2024</span> <span>Download</span> 
+        </a>
+        <a href="MMLBY+GR+dt.12.07.2024.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>MMLBY GR Dt. 12.07.2024</span> <span>Download</span> 
+        </a>
+        <a href="MMLBY+GR+dt.28.06.2024.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>MMLBY GR Dt. 28.06.2024</span> <span>Download</span> 
+        </a>
+        <a href="MMLBY GR 06 09 2024.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>MMLBY GR 06 09 2024</span> <span>Download</span> 
+        </a>
+        <a href="MMLBY+Ward+committee+GR+dt.+05.07.2024.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>MMLBY Ward Committee GR Dt. 05.07.2024</span> <span>Download</span> 
+        </a>
+        <a href="GR+मुख्यमंत्री+माझी लाडकी+बहीण-25.07.2024.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>GR मुख्यमंत्री माझी लाडकी बहीण 25.07.2024</span> <span>Download</span> 
+        </a>
+        <a href="Working+Guidelines+for+MMLBY.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>Working Guidelines for MMLBY</span> <span>Download</span> 
+        </a>
+        <a href="मार्गदर्शक सूचना+दि. २७.०७.२४.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>मार्गदर्शक सूचना दि. २७.०७.२४</span> <span>Download</span> 
+        </a>
+        <a href="MMB Scheme Expansion Improvement.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>MMB Scheme Expansion Improvement</span> <span>Download</span> 
+        </a>
+        <a href="GR MMLB DPC Fund 20 08 2024.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>GR MMLB DPC Fund 20 08 2024</span> <span>Download</span> 
+        </a>
+        <a href="MMLB Implementation Improvement.pdf#toolbar=0" target="_blank" class="normalButton">
+            <span>MMLB Implementation Improvement</span> <span>Download</span> 
+        </a>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const images = document.querySelectorAll('#image-container img');
+        let currentImage = 0;
+        const totalImages = images.length;
+
+        const showImage = (index) => {
+            images.forEach(img => img.classList.remove('active'));
+            images[index].classList.add('active');
+        };
+
+        // Auto slide
+        setInterval(() => {
+            currentImage = (currentImage + 1) % totalImages;
+            showImage(currentImage);
+        }, 3000);
+    });
+
+
+    
+</script>
+
+</body>
+</html>

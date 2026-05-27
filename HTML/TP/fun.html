@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStay — Multiple options. Zero judgement.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #ffffff;
+      --fg: #0c1b1f;
+      --muted: #5b6b73;
+      --primary:#0ea5a4; /* teal */
+      --primary-600:#0a8e8e;
+      --card:#f6f9fa;
+      --chip:#e7f5f5;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px, 92vw);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border-radius:999px;background:var(--fg);color:#fff;font-weight:600;border:0;cursor:pointer;}
+    .btn.outline{background:#fff;color:var(--fg);border:1px solid #d7e2e7}
+    .btn.chip{background:var(--chip);color:#064a49}
+    .badge{font-size:.75rem;padding:.35rem .6rem;border-radius:999px;background:#0ea5a412;color:#0a8e8e;font-weight:700}
+    header{position:sticky;top:0;backdrop-filter:saturate(1.4) blur(8px);background:#ffffffd9;z-index:50;border-bottom:1px solid #edf1f4}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .nav .links{display:flex;gap:1.25rem;align-items:center}
+    .hero{position:relative;min-height:72vh;border-radius:var(--radius);overflow:hidden;background:#0b2b2e;color:#fff;display:grid}
+    .hero > .bg{
+      position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1515266591878-f93e32bc5937?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      filter:brightness(.55);
+    }
+    .hero .content{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;padding:clamp(1rem,4vw,3rem)}
+    .title{font-size:clamp(1.6rem, 3.2vw + .8rem, 3rem);line-height:1.1;margin:0 0 1rem;font-weight:800}
+    .subtitle{opacity:.95;max-width:42ch}
+    .hero-card{
+      background:#ffffff0f;border:1px solid #ffffff22;border-radius:20px;padding:1rem;backdrop-filter: blur(6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+    .pill-list{display:flex;flex-direction:column;gap:.8rem;margin-top:1.25rem}
+    .pill{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#fff;border-radius:999px;padding:.35rem .4rem .35rem .4rem;box-shadow:var(--shadow)
+    }
+    .pill .label{display:flex;align-items:center;gap:.6rem}
+    .pill .label img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+    .pill .cta{margin-right:.25rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem}
+    .stat{background:#ffffff1a;border:1px solid #ffffff2a;border-radius:16px;padding:.9rem;text-align:center}
+    .stat h3{margin:0;font-size:1.4rem}
+
+    /* Feature grid */
+    .section{padding:clamp(2rem, 4vw, 4rem) 0}
+    .section h2{font-size:1.8rem;margin:0 0 .4rem}
+    .muted{color:var(--muted)}
+    .features{display:grid;grid-template-columns:1fr;gap:1rem}
+    .feature-card{background:var(--card);border:1px solid #e9eef1;border-radius:16px;padding:1rem;display:flex;gap:1rem;align-items:flex-start;box-shadow:var(--shadow)}
+    .feature-card .icon{flex:0 0 44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-weight:800;color:#0a8e8e}
+    .feature-card h4{margin:.1rem 0 .3rem;font-size:1rem}
+    .feature-card p{margin:0;color:var(--muted);font-size:.92rem}
+
+    @media(min-width:860px){
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+
+    /* App section */
+    .app-band{background:#e3f0ef}
+    .app-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .app-points{display:grid;gap:1.2rem}
+    .app-card{background:#fff;border:1px solid #e6ecee;border-radius:16px;padding:1rem;box-shadow:var(--shadow)}
+    .phone{position:relative;display:grid;place-items:center}
+    .phone .circle{position:absolute;width:260px;height:260px;border-radius:50%;background:#c9e4e3;z-index:0}
+    .device{
+      position:relative;z-index:1;width:230px;height:470px;border-radius:32px;background:#0f1115;border:10px solid #0f1115;box-shadow:0 20px 60px rgba(0,0,0,.3);
+      overflow:hidden;display:grid;grid-template-rows: 36px 1fr
+    }
+    .device .notch{height:36px;background:#0f1115;border-bottom-left-radius:18px;border-bottom-right-radius:18px}
+    .screen{background:#fff;padding:.6rem;overflow:auto}
+    .list{display:grid;gap:.6rem}
+    .item{display:flex;align-items:center;justify-content:space-between;background:#f6f8fa;border:1px solid #e5eaee;border-radius:14px;padding:.6rem .7rem}
+    .item .left{display:flex;align-items:center;gap:.7rem}
+    .coin{width:36px;height:36px;border-radius:50%;background:#e2e9ef;display:grid;place-items:center;font-weight:700}
+
+    /* Spotlight / CTA */
+    .spotlight{padding-block:3rem}
+    .spotlight .row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem;margin:.8rem 0 1.2rem}
+    .chip-cta{display:inline-flex;gap:.5rem;align-items:center;background:#ecf7f7;color:#0c5e5d;border-radius:999px;padding:.5rem .9rem;font-weight:700}
+
+    /* Footer */
+    footer{background:#0c2a2b;color:#cde3e3;padding:2rem 0}
+    footer .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+    footer h5{margin:.3rem 0;font-size:.95rem;color:#e9fbfb}
+    footer a{color:#cde3e3;font-size:.9rem}
+    footer .tiny{font-size:.78rem;color:#a7c3c3;margin-top:.8rem}
+
+    @media(max-width:900px){
+      .hero .content{grid-template-columns:1fr}
+      .app-grid{grid-template-columns:1fr}
+      footer .grid{grid-template-columns:repeat(2,1fr)}
+      .spotlight .row{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <div style="display:flex;align-items:center;gap:.7rem"><div style="width:34px;height:34px;border-radius:9px;background:var(--primary);"></div><strong>UrbanStay</strong></div>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#app">App</a>
+        <a href="#contact">Contact</a>
+        <button class="btn outline">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="container section">
+    <div class="hero">
+      <div class="bg" aria-hidden="true"></div>
+      <div class="content">
+        <div>
+          <span class="badge">New cities added</span>
+          <h1 class="title">Multiple options. Zero judgement.</h1>
+          <p class="subtitle">Student housing, co‑living for professionals, and fully managed apartments. Pick what fits your life and budget.</p>
+
+          <div class="hero-card" style="margin-top:1.25rem">
+            <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+              <div style="width:8px;height:8px;border-radius:50%;background:#6effc4"></div>
+              <small>Rooms available near you</small>
+            </div>
+            <div class="pill-list">
+              <div class="pill">
+                <div class="label">
+                  <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=600&auto=format&fit=crop" alt="student" />
+                  <div>
+                    <div style="font-weight:700">Modern Student Housing</div>
+                    <small class="muted">Wi‑Fi, meals, housekeeping</small>
+                  </div>
+                </div>
+                <button class="btn chip cta">Explore</button>
+              </div>
+              <div class="pill">
+                <div class="label">
+                  <img src="https://images.unsplash.com/photo-1520681317027-0cb114a0752a?q=80&w=600&auto=format&fit=crop" alt="pro coliving" />
+                  <div>
+                    <div style="font-weight:700">Co‑living for Professionals</div>
+                    <small class="muted">Private rooms & common areas</small>
+                  </div>
+                </div>
+                <button class="btn chip cta">Explore</button>
+              </div>
+              <div class="pill">
+                <div class="label">
+                  <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=600&auto=format&fit=crop" alt="managed" />
+                  <div>
+                    <div style="font-weight:700">Managed Apartments</div>
+                    <small class="muted">Maintenance handled end‑to‑end</small>
+                  </div>
+                </div>
+                <button class="btn chip cta">Explore</button>
+              </div>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><h3>15+</h3><small>Cities</small></div>
+              <div class="stat"><h3>450+</h3><small>Residences</small></div>
+              <div class="stat"><h3>50,000+</h3><small>Beds</small></div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="container section">
+    <p class="badge" style="background:#eaf6f6;color:#0b6b6a">Not just four walls and a roof</p>
+    <h2>Everything you need to feel at home</h2>
+    <p class="muted">We handle the day‑to‑day so you can focus on work, study, and life.</p>
+
+    <div class="features" style="margin-top:1rem">
+      <article class="feature-card">
+        <div class="icon">₹</div>
+        <div>
+          <h4>Can my expenses come down?</h4>
+          <p>Save on deposits, utility setup, and repairs. Transparent pricing with no surprise charges.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="icon">🧹</div>
+        <div>
+          <h4>Step into a room that has room for everything</h4>
+          <p>Fully furnished spaces with wardrobe, study, and storage. Weekly housekeeping included.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="icon">🍽️</div>
+        <div>
+          <h4>Take your daily list of chores. And cut it up.</h4>
+          <p>Meals on plan, laundry tie‑ups, maintenance on call. We sweat the small stuff.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="icon">👯</div>
+        <div>
+          <h4>Chill in common areas, then enjoy your comfort zone</h4>
+          <p>Hang out in lounges and game zones. When you need quiet, retreat to your private room.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="icon">🛟</div>
+        <div>
+          <h4>Don’t panic, support is three taps away</h4>
+          <p>24×7 caretaker and app support for any request. Track requests in real time.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- APP BAND -->
+  <section id="app" class="section app-band">
+    <div class="container app-grid">
+      <div>
+        <h2>Always have us at your fingertips</h2>
+        <div class="app-points" style="margin-top:1rem">
+          <div class="app-card">
+            <h4>Tell us what you crave</h4>
+            <p class="muted">Meals are customisable and delivered on schedule. Pick and choose from the menu in the app.</p>
+          </div>
+          <div class="app-card">
+            <h4>All payments and dues, in one place</h4>
+            <p class="muted">Pay rent, track invoices, and split utilities with roommates right from your dashboard.</p>
+          </div>
+          <div class="app-card">
+            <h4>Be heard. Without saying a word</h4>
+            <p class="muted">Create service tickets, request repairs, and share feedback. We’ll keep you posted on progress.</p>
+          </div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="circle" aria-hidden="true"></div>
+        <div class="device" role="img" aria-label="Phone preview of app">
+          <div class="notch"></div>
+          <div class="screen">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+              <strong>My Dues</strong>
+              <span class="badge" style="background:#eef7ee;color:#2b7a2b">PAID</span>
+            </div>
+            <div class="list">
+              <div class="item">
+                <div class="left">
+                  <div class="coin">🍛</div>
+                  <div>
+                    <div style="font-weight:600">Meal Plan</div>
+                    <small class="muted">Aug billing</small>
+                  </div>
+                </div>
+                <strong>₹1,999</strong>
+              </div>
+              <div class="item">
+                <div class="left">
+                  <div class="coin">💡</div>
+                  <div>
+                    <div style="font-weight:600">Electricity</div>
+                    <small class="muted">Shared</small>
+                  </div>
+                </div>
+                <strong>₹780</strong>
+              </div>
+              <div class="item">
+                <div class="left">
+                  <div class="coin">🧺</div>
+                  <div>
+                    <div style="font-weight:600">Laundry</div>
+                    <small class="muted">Per use</small>
+                  </div>
+                </div>
+                <strong>₹240</strong>
+              </div>
+              <div class="item">
+                <div class="left">
+                  <div class="coin">🛠️</div>
+                  <div>
+                    <div style="font-weight:600">Maintenance</div>
+                    <small class="muted">Resolved</small>
+                  </div>
+                </div>
+                <strong>₹0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPOTLIGHT + CTA -->
+  <section class="container spotlight">
+    <h3>The spotlight on us</h3>
+    <p class="muted">Loved by students and professionals across our vibrant neighborhoods.</p>
+    <div class="row">
+      <div class="feature-card"><div class="icon">⭐</div><div><strong>4.6/5</strong><p class="muted">Average resident rating</p></div></div>
+      <div class="feature-card"><div class="icon">🚌</div><div><strong>Near transit</strong><p class="muted">Walkable to metro & bus</p></div></div>
+      <div class="feature-card"><div class="icon">🛡️</div><div><strong>Safe & secure</strong><p class="muted">CCTV, guards, access control</p></div></div>
+      <div class="feature-card"><div class="icon">📶</div><div><strong>Reliable Wi‑Fi</strong><p class="muted">Work and stream without lag</p></div></div>
+    </div>
+    <a class="chip-cta" href="#contact">Explore residences →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <h5>UrbanStay</h5>
+          <p class="tiny">A modern way to live in the city. Flexible stays, furnished rooms, and support that actually supports.</p>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="#">About</a><br>
+          <a href="#">Careers</a><br>
+          <a href="#">Press</a>
+        </div>
+        <div>
+          <h5>Support</h5>
+          <a href="#">Help Center</a><br>
+          <a href="#">Safety</a><br>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <a href="#">Terms</a><br>
+          <a href="#">Privacy</a>
+        </div>
+        <div>
+          <h5>Get the app</h5>
+          <a href="#">App Store</a><br>
+          <a href="#">Google Play</a>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:1.2rem">© <span id="year"></span> UrbanStay Living Pvt Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

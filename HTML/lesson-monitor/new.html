@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET UG 2026 Syllabus Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+            secondary: '#10B981',
+            physics: '#8B5CF6',
+            chemistry: '#EC4899',
+            biology: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .subject-physics { border-left: 4px solid #8B5CF6; }
+    .subject-chemistry { border-left: 4px solid #EC4899; }
+    .subject-biology { border-left: 4px solid #10B981; }
+    .progress-bar {
+      transition: width 0.5s ease-in-out;
+    }
+    .chapter-card {
+      transition: all 0.3s ease;
+    }
+    .chapter-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c5c5c5;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div id="root"></div>
+  
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // NEET UG 2025 Syllabus Data
+    const neetSyllabus = {
+      Physics: [
+        { 
+          name: "Physics and Measurement", 
+          topics: ["Units of measurements", "Systems of Units", "SI Units", "fundamental and derived units", "least count", "significant figures", "measurement errors", "dimensional analysis", "applications"]
+        },
+        { 
+          name: "Kinematics", 
+          topics: ["Frame of reference", "straight-line motion", "Position-time graph", "speed and velocity", "uniform and non-uniform motion", "average and instantaneous speed", "uniformly accelerated motion", "velocity-time and position-time graphs", "scalar and vector quantities", "vector addition and products", "resolution of vectors", "relative velocity", "plane motion", "projectile motion", "uniform circular motion"]
+        },
+        { 
+          name: "Laws of Motion", 
+          topics: ["Force", "inertia", "Newton's laws of motion", "momentum", "impulse", "law of conservation of momentum", "equilibrium of forces", "static & kinetic friction", "rolling friction", "circular motion dynamics"]
+        },
+        { 
+          name: "Work, Energy & Power", 
+          topics: ["Work by constant and variable force", "kinetic/potential energy", "work-energy theorem", "power", "conservation of mechanical energy", "springs", "elastic/inelastic collisions"]
+        },
+        { 
+          name: "Rotational Motion", 
+          topics: ["Center of mass", "rotational motion", "moment of force (torque)", "angular momentum", "moment of inertia (for various bodies)", "parallel and perpendicular axes theorems", "equations of rotational motion", "comparison to linear motion", "equilibrium"]
+        },
+        { 
+          name: "Gravitation", 
+          topics: ["Universal law", "gravity", "variations", "Kepler's laws", "gravitational potential energy", "escape velocity", "satellite motion", "orbital velocity", "time period", "and energy"]
+        },
+        { 
+          name: "Properties of Solids and Liquids", 
+          topics: ["Elastic behaviour", "Hooke's law", "moduli", "fluid pressure", "Pascal's law", "gravity effects", "viscosity", "Stokes' law", "terminal and critical velocity", "Bernoulli's principle", "surface energy/tension", "capillarity", "thermal properties", "calorimetry", "heat transfer methods"]
+        },
+        { 
+          name: "Thermodynamics", 
+          topics: ["Thermal equilibrium", "temperature concepts", "heat", "work", "internal energy", "laws of thermodynamics", "thermodynamic processes", "reversible/irreversible processes"]
+        },
+        { 
+          name: "Kinetic Theory of Gases", 
+          topics: ["Equation of state", "gas pressure", "kinetic theory assumptions", "pressure", "RMS speed", "degrees of freedom", "energy equipartition law", "specific heats", "mean free path", "Avogadro's number"]
+        },
+        { 
+          name: "Oscillations and Waves", 
+          topics: ["Types of motion", "SHM", "phase", "oscillations (spring, pendulum)", "energy in SHM", "wave types", "speed", "superposition", "standing waves", "harmonics", "beats"]
+        },
+        { 
+          name: "Electrostatics", 
+          topics: ["Charges", "Coulomb's law", "superposition", "electric fields (point, dipole)", "flux", "Gauss's law applications", "potential", "capacitors", "conductors/insulators", "dielectrics", "energy storage"]
+        },
+        { 
+          name: "Current Electricity", 
+          topics: ["Current", "drift velocity", "Ohm's law", "reistance", "V-I characteristics", "resistivity", "series/parallel", "cell emf", "internal resistance", "combinations", "Kirchoff's laws", "bridges"]
+        },
+        { 
+          name: "Magnetic Effects of Current and Magnetism", 
+          topics: ["Biot-Savart law", "Ampère's law", "magnetic forces", "galvanometer", "torque", "solenoid", "magnetic fields of current", "magnetic materials", "temp effects"]
+        },
+        { 
+          name: "Electromagnetic Induction and Alternating Currents", 
+          topics: ["Faraday's and Lenz's laws", "eddy currents", "inductance", "AC", "RMS/peak values", "LCR circuit", "resonance", "power", "generators", "transformers"]
+        },
+        { 
+          name: "Electromagnetic Waves", 
+          topics: ["Displacement current", "EM wave properties", "EM spectrum", "applications"]
+        },
+        { 
+          name: "Optics", 
+          topics: ["Reflection", "refraction", "lenses", "mirrors", "total internal reflection", "power", "combination of lenses", "prisms", "microscopes", "telescopes", "wave optics: interference", "diffraction", "polarization", "Brewster's law"]
+        },
+        { 
+          name: "Dual Nature of Matter and Radiation", 
+          topics: ["Photoelectric effect", "Einstein's equation", "matter/radiation duality", "de Broglie relation"]
+        },
+        { 
+          name: "Atoms & Nuclei", 
+          topics: ["Rutherford and Bohr models", "atomic/nuclear properties", "spectral series", "binding energy", "fission", "fusion"]
+        },
+        { 
+          name: "Electronic Devices", 
+          topics: ["Semiconductors", "diodes", "LED", "photodiode", "solar cell", "Zener diode", "logic gates (AND, OR, NOT, NAND, NOR)"]
+        },
+        { 
+          name: "Experimental Skills", 
+          topics: ["Use of Vernier calipers", "screw gauge", "experiments with pendulum", "meter scale", "Young's modulus", "surface tension", "viscosity", "speed of sound", "calorimetry", "resistance measurements", "galvanometer", "focal lengths", "refractive index", "diode characterization"]
+        }
+      ],
+      Chemistry: [
+        {
+          category: "Physical Chemistry",
+          chapters: [
+            { 
+              name: "Some Basic Concepts in Chemistry", 
+              topics: ["Matter", "Dalton's theory", "atoms", "laws of combination", "mole concept", "stoichiometry"]
+            },
+            { 
+              name: "Atomic Structure", 
+              topics: ["EM radiation", "photoelectric effect", "atomic models", "quantum numbers", "orbitals", "rules for filling electrons"]
+            },
+            { 
+              name: "Chemical Bonding & Molecular Structure", 
+              topics: ["Ionic/covalent bonding", "properties", "VSEPR theory", "MOs", "metallic bonding", "hydrogen bonding"]
+            },
+            { 
+              name: "Chemical Thermodynamics", 
+              topics: ["First and second law", "enthalpy", "entropy", "spontaneity", "Gibbs' free energy"]
+            },
+            { 
+              name: "Solutions", 
+              topics: ["Concentrations", "Raoult's law", "colligative properties", "molecular masses", "van't Hoff factor"]
+            },
+            { 
+              name: "Equilibrium", 
+              topics: ["Physical/chemical equilibria", "Law of mass action", "Le Chatelier", "acids/bases", "ionic equilibrium", "pH", "solubility product", "buffers"]
+            },
+            { 
+              name: "Redox Reactions & Electrochemistry", 
+              topics: ["Oxidation-reduction", "electrochemical cells", "standard electrode potentials", "Nernst equation", "batteries", "fuel cells"]
+            },
+            { 
+              name: "Chemical Kinetics", 
+              topics: ["Rate", "order", "molecularity", "rate laws", "half-life", "Arrhenius theory", "activation energy", "collision theory"]
+            }
+          ]
+        },
+        {
+          category: "Inorganic Chemistry",
+          chapters: [
+            { 
+              name: "Classification of Elements & Periodicity", 
+              topics: ["Modern periodic law", "trends and properties of elements"]
+            },
+            { 
+              name: "p-block Elements", 
+              topics: ["Group 13-18: configuration", "properties", "trends", "unique element behavior"]
+            },
+            { 
+              name: "d and f-block Elements", 
+              topics: ["Characteristics", "properties", "preparation & uses of K2Cr2O7, KMnO4", "lanthanide and actinide electronic structure/oxidation states"]
+            },
+            { 
+              name: "Coordination Compounds", 
+              topics: ["Werner's theory", "ligands", "coordination number", "nomenclature", "isomerism", "bonding", "importance"]
+            }
+          ]
+        },
+        {
+          category: "Organic Chemistry",
+          chapters: [
+            { 
+              name: "Purification & Characterisation", 
+              topics: ["Methods (distillation, crystallization, chromatography)", "qualitative and quantitative analysis", "molecular formulae calculation"]
+            },
+            { 
+              name: "Basic Principles of Organic Chemistry", 
+              topics: ["Carbon tetravalency", "hybridization", "functional group classification", "isomerism", "bond cleavage", "stability", "reaction types"]
+            },
+            { 
+              name: "Hydrocarbons", 
+              topics: ["Alkanes", "alkenes", "alkynes", "aromatic hydrocarbons: nomenclature", "preparation", "properties", "mechanisms"]
+            },
+            { 
+              name: "Organic Compounds with Halogens", 
+              topics: ["Preparation", "C-X bond", "properties", "substitution reactions", "environmental effects"]
+            },
+            { 
+              name: "Organic Compounds with Oxygen", 
+              topics: ["Alcohols", "phenols", "ethers", "aldehydes", "ketones", "carboxylic acids: properties", "identification", "mechanisms"]
+            },
+            { 
+              name: "Organic Compounds with Nitrogen", 
+              topics: ["Amines", "diazonium salts: preparation", "properties", "reactions"]
+            },
+            { 
+              name: "Biomolecules", 
+              topics: ["Carbohydrates", "proteins", "vitamins", "nucleic acids", "hormones"]
+            },
+            { 
+              name: "Principles of Practical Chemistry", 
+              topics: ["Detection of elements", "functional groups", "preparation", "titrimetric and qualitative salt analysis", "enthalpy", "colloids", "kinetic studies"]
+            }
+          ]
+        }
+      ],
+      Biology: [
+        { 
+          name: "Diversity in Living World", 
+          topics: ["What is living", "biodiversity", "taxonomy", "classification (5 kingdoms)", "plant/animal classification"]
+        },
+        { 
+          name: "Structural Organisation", 
+          topics: ["Plant and animal morphology", "anatomy", "tissues", "functions", "family classification", "frog dissection (brief)"]
+        },
+        { 
+          name: "Cell Structure and Function", 
+          topics: ["Cell theory", "organelles", "biomolecules", "enzymes", "cell cycle (mitosis, meiosis)"]
+        },
+        { 
+          name: "Plant Physiology", 
+          topics: ["Photosynthesis", "respiration", "plant growth/development", "seed germination", "regulators"]
+        },
+        { 
+          name: "Human Physiology", 
+          topics: ["Breathing", "circulation", "excretion", "locomotion", "neural and hormonal control", "human disease & disorders"]
+        },
+        { 
+          name: "Reproduction", 
+          topics: ["Reproduction in plants/humans", "pollination", "fertilization", "development", "reproductive health"]
+        },
+        { 
+          name: "Genetics and Evolution", 
+          topics: ["Heredity", "Mendelian genetics", "chromosomal disorders", "DNA/RNA structure", "gene expression", "evolution"]
+        },
+        { 
+          name: "Biology and Human Welfare", 
+          topics: ["Health and disease", "pathogens", "immunity", "drugs/alcohol", "microbes in food/industry", "sewage", "biocontrol"]
+        },
+        { 
+          name: "Biotechnology and its Applications", 
+          topics: ["Genetic engineering", "applications (health/agriculture)", "transgenic crops/animals", "biosafety", "patents"]
+        },
+        { 
+          name: "Ecology and Environment", 
+          topics: ["Organisms & environment", "population", "ecosystem structure", "energy flow", "biodiversity", "conservation", "hotspots"]
+        }
+      ]
+    };
+
+    function App() {
+      const [progress, setProgress] = useState({});
+      const [studentName, setStudentName] = useState("");
+      const [activeSubject, setActiveSubject] = useState("Physics");
+      const [expandedChapters, setExpandedChapters] = useState({});
+      const [searchTerm, setSearchTerm] = useState("");
+      const [recentlyCompleted, setRecentlyCompleted] = useState([]);
+      const [showEmailButton, setShowEmailButton] = useState(false);
+
+      useEffect(() => {
+        const savedProgress = localStorage.getItem("neet-progress");
+        const savedName = localStorage.getItem("neet-student-name");
+        const savedSubject = localStorage.getItem("neet-active-subject");
+        const savedExpanded = localStorage.getItem("neet-expanded-chapters");
+        
+        if (savedProgress) setProgress(JSON.parse(savedProgress));
+        if (savedName) setStudentName(savedName);
+        if (savedSubject) setActiveSubject(savedSubject);
+        if (savedExpanded) setExpandedChapters(JSON.parse(savedExpanded));
+      }, []);
+
+      useEffect(() => {
+        localStorage.setItem("neet-progress", JSON.stringify(progress));
+        localStorage.setItem("neet-student-name", studentName);
+        localStorage.setItem("neet-active-subject", activeSubject);
+        localStorage.setItem("neet-expanded-chapters", JSON.stringify(expandedChapters));
+      }, [progress, studentName, activeSubject, expandedChapters]);
+
+      useEffect(() => {
+        // Show email button if there are recently completed topics
+        setShowEmailButton(recentlyCompleted.length > 0);
+        
+        // Auto-hide email button after 2 minutes
+        if (recentlyCompleted.length > 0) {
+          const timer = setTimeout(() => {
+            setShowEmailButton(false);
+          }, 120000);
+          
+          return () => clearTimeout(timer);
+        }
+      }, [recentlyCompleted]);
+
+      const toggleChapter = (subject, chapter) => {
+        const id = `${subject}-${chapter}`;
+        setExpandedChapters(prev => ({
+          ...prev,
+          [id]: !prev[id]
+        }));
+      };
+
+      const toggleTopic = (subject, chapter, topic) => {
+        const id = `${subject}-${chapter}-${topic}`;
+        const updated = { ...progress, [id]: !progress[id] };
+        setProgress(updated);
+        
+        // Add to recently completed if marked as complete
+        if (!progress[id]) {
+          setRecentlyCompleted(prev => [...prev, { subject, chapter, topic }]);
+        } else {
+          // Remove from recently completed if unchecked
+          setRecentlyCompleted(prev => prev.filter(item => 
+            !(item.subject === subject && item.chapter === chapter && item.topic === topic)
+          ));
+        }
+      };
+
+      const sendEmailSummary = () => {
+        if (recentlyCompleted.length === 0) return;
+        
+        const formData = new FormData();
+        formData.append("_subject", `NEET Topics Completed by ${studentName || "Student"}`);
+        formData.append("Student", studentName || "Unknown Student");
+        
+        let emailBody = `Summary of completed topics:\n\n`;
+        emailBody += `Total topics completed: ${recentlyCompleted.length}\n`;
+        emailBody += `Date: ${new Date().toLocaleString()}\n\n`;
+        
+        // Group by subject and chapter
+        const groupedBySubject = {};
+        recentlyCompleted.forEach(item => {
+          if (!groupedBySubject[item.subject]) {
+            groupedBySubject[item.subject] = {};
+          }
+          if (!groupedBySubject[item.subject][item.chapter]) {
+            groupedBySubject[item.subject][item.chapter] = [];
+          }
+          groupedBySubject[item.subject][item.chapter].push(item.topic);
+        });
+        
+        // Format the email body
+        Object.keys(groupedBySubject).forEach(subject => {
+          emailBody += `=== ${subject} ===\n`;
+          Object.keys(groupedBySubject[subject]).forEach(chapter => {
+            emailBody += `--- ${chapter} ---\n`;
+            groupedBySubject[subject][chapter].forEach(topic => {
+              emailBody += `✓ ${topic}\n`;
+            });
+            emailBody += "\n";
+          });
+          emailBody += "\n";
+        });
+        
+        formData.append("Completed Topics", emailBody);
+        formData.append("_captcha", "false");
+
+        fetch("https://formsubmit.co/ajax/bhavikdumore309@gmail.com", {
+          method: "POST",
+          body: formData
+        })
+          .then(res => res.json())
+          .then(data => {
+            console.log("Email sent:", data);
+            alert("Progress summary sent successfully!");
+            setRecentlyCompleted([]);
+            setShowEmailButton(false);
+          })
+          .catch(err => {
+            console.error("Email error:", err);
+            alert("Failed to send email. Please try again.");
+          });
+      };
+
+      const calculateProgress = (subject) => {
+        let totalTopics = 0;
+        let completedTopics = 0;
+        
+        if (subject === "Physics") {
+          neetSyllabus.Physics.forEach(chapter => {
+            chapter.topics.forEach(topic => {
+              totalTopics++;
+              const id = `Physics-${chapter.name}-${topic}`;
+              if (progress[id]) completedTopics++;
+            });
+          });
+        } 
+        else if (subject === "Chemistry") {
+          neetSyllabus.Chemistry.forEach(category => {
+            category.chapters.forEach(chapter => {
+              chapter.topics.forEach(topic => {
+                totalTopics++;
+                const id = `Chemistry-${chapter.name}-${topic}`;
+                if (progress[id]) completedTopics++;
+              });
+            });
+          });
+        } 
+        else if (subject === "Biology") {
+          neetSyllabus.Biology.forEach(chapter => {
+            chapter.topics.forEach(topic => {
+              totalTopics++;
+              const id = `Biology-${chapter.name}-${topic}`;
+              if (progress[id]) completedTopics++;
+            });
+          });
+        }
+        
+        return totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+      };
+
+      const filteredChapters = useMemo(() => {
+        if (!searchTerm) return neetSyllabus[activeSubject];
+        
+        if (activeSubject === "Chemistry") {
+          return neetSyllabus.Chemistry.map(category => ({
+            ...category,
+            chapters: category.chapters.filter(chapter => 
+              chapter.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+              chapter.topics.some(topic => topic.toLowerCase().includes(searchTerm.toLowerCase()))
+            )
+          })).filter(category => category.chapters.length > 0);
+        } else {
+          return neetSyllabus[activeSubject].filter(chapter => 
+            chapter.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            chapter.topics.some(topic => topic.toLowerCase().includes(searchTerm.toLowerCase()))
+          );
+        }
+      }, [activeSubject, searchTerm]);
+
+      const resetProgress = () => {
+        if (window.confirm("Are you sure you want to reset all progress? This cannot be undone.")) {
+          setProgress({});
+          setRecentlyCompleted([]);
+        }
+      };
+
+      const exportProgress = () => {
+        const data = {
+          studentName,
+          progress,
+          exportedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `neet-progress-${studentName || 'student'}-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      const importProgress = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const data = JSON.parse(event.target.result);
+            if (data.progress) {
+              setProgress(data.progress);
+              if (data.studentName) setStudentName(data.studentName);
+              setRecentlyCompleted([]);
+              alert('Progress imported successfully!');
+            } else {
+              alert('Invalid file format');
+            }
+          } catch (error) {
+            alert('Error importing progress: ' + error.message);
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      return (
+        <div className="min-h-screen bg-gray-50">
+          {/* Floating Email Button */}
+          {showEmailButton && (
+            <div className="fixed bottom-6 right-6 z-50">
+              <button 
+                onClick={sendEmailSummary}
+                className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-full shadow-lg flex items-center"
+                title="Send progress summary via email"
+              >
+                <i className="fas fa-envelope mr-2"></i>
+                Send Progress ({recentlyCompleted.length})
+              </button>
+            </div>
+          )}
+          
+          {/* Header */}
+          <header className="bg-white shadow-sm">
+            <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex justify-between items-center">
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">NEET UG 2025 Syllabus Tracker</h1>
+                <p className="text-sm text-gray-600">Track your preparation progress systematically</p>
+              </div>
+              <div className="flex items-center space-x-4">
+                <div className="relative">
+                  <input
+                    type="text"
+                    className="pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    placeholder="Search topics..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                  <i className="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+                <input
+                  type="text"
+                  className="border p-2 rounded-lg"
+                  placeholder="Your Name"
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                />
+              </div>
+            </div>
+          </header>
+
+          {/* Subject Navigation */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+            <div className="flex space-x-4 overflow-x-auto pb-2">
+              {["Physics", "Chemistry", "Biology"].map((subject) => (
+                <button
+                  key={subject}
+                  className={`px-6 py-3 rounded-lg font-medium whitespace-nowrap ${
+                    activeSubject === subject
+                      ? `bg-${subject.toLowerCase()} text-white`
+                      : "bg-white text-gray-700 hover:bg-gray-100"
+                  }`}
+                  onClick={() => setActiveSubject(subject)}
+                >
+                  {subject} ({calculateProgress(subject)}%)
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Progress Overview */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+            <div className="bg-white rounded-lg shadow p-6">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-xl font-semibold">{activeSubject} Progress</h2>
+                <div className="flex space-x-2">
+                  <button 
+                    onClick={exportProgress}
+                    className="px-4 py-2 bg-primary text-white rounded-lg flex items-center"
+                  >
+                    <i className="fas fa-download mr-2"></i> Export
+                  </button>
+                  <label className="px-4 py-2 bg-secondary text-white rounded-lg flex items-center cursor-pointer">
+                    <i className="fas fa-upload mr-2"></i> Import
+                    <input 
+                      type="file" 
+                      className="hidden" 
+                      onChange={importProgress}
+                      accept=".json"
+                    />
+                  </label>
+                  <button 
+                    onClick={resetProgress}
+                    className="px-4 py-2 bg-red-500 text-white rounded-lg flex items-center"
+                  >
+                    <i className="fas fa-trash-alt mr-2"></i> Reset
+                  </button>
+                </div>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-4">
+                <div 
+                  className={`h-4 rounded-full bg-${activeSubject.toLowerCase()}`}
+                  style={{ width: `${calculateProgress(activeSubject)}%` }}
+                ></div>
+              </div>
+              <p className="mt-2 text-sm text-gray-600">
+                {calculateProgress(activeSubject)}% complete ({Object.keys(progress).filter(key => key.startsWith(activeSubject)).length} topics mastered)
+              </p>
+            </div>
+          </div>
+
+          {/* Syllabus Content */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pb-12">
+            {activeSubject === "Chemistry" ? (
+              // Chemistry has categories
+              filteredChapters.map((category, categoryIndex) => (
+                <div key={categoryIndex} className="mb-8">
+                  <h3 className="text-lg font-semibold mb-4 text-gray-800 bg-gray-100 p-3 rounded-lg">
+                    {category.category}
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {category.chapters.map((chapter, chapterIndex) => {
+                      const chapterId = `${activeSubject}-${chapter.name}`;
+                      const isExpanded = expandedChapters[chapterId];
+                      const chapterProgress = chapter.topics.filter(topic => 
+                        progress[`${activeSubject}-${chapter.name}-${topic}`]
+                      ).length;
+                      
+                      return (
+                        <div key={chapterIndex} className={`subject-${activeSubject.toLowerCase()} bg-white rounded-lg shadow chapter-card`}>
+                          <div 
+                            className="p-4 cursor-pointer flex justify-between items-center"
+                            onClick={() => toggleChapter(activeSubject, chapter.name)}
+                          >
+                            <div>
+                              <h4 className="font-medium">{chapter.name}</h4>
+                              <p className="text-sm text-gray-600">
+                                {chapterProgress} of {chapter.topics.length} topics completed
+                              </p>
+                            </div>
+                            <div className="flex items-center">
+                              <div className="w-24 h-2 bg-gray-200 rounded-full mr-3">
+                                <div 
+                                  className={`h-2 rounded-full bg-${activeSubject.toLowerCase()}`}
+                                  style={{ width: `${(chapterProgress / chapter.topics.length) * 100}%` }}
+                                ></div>
+                              </div>
+                              <i className={`fas fa-chevron-${isExpanded ? 'up' : 'down'} text-gray-500`}></i>
+                            </div>
+                          </div>
+                          
+                          {isExpanded && (
+                            <div className="border-t p-4">
+                              <ul className="space-y-2">
+                                {chapter.topics.map((topic, topicIndex) => {
+                                  const topicId = `${activeSubject}-${chapter.name}-${topic}`;
+                                  const isCompleted = progress[topicId];
+                                  const isRecentlyCompleted = recentlyCompleted.some(
+                                    item => item.subject === activeSubject && 
+                                            item.chapter === chapter.name && 
+                                            item.topic === topic
+                                  );
+                                  
+                                  return (
+                                    <li key={topicIndex} className="flex items-start">
+                                      <input
+                                        type="checkbox"
+                                        checked={isCompleted || false}
+                                        onChange={() => toggleTopic(activeSubject, chapter.name, topic)}
+                                        className="mt-1 mr-2 h-5 w-5 text-blue-600 rounded focus:ring-blue-500"
+                                      />
+                                      <span className={`${isCompleted ? "line-through text-gray-500" : "text-gray-800"} ${isRecentlyCompleted ? "bg-yellow-100 px-1 rounded" : ""}`}>
+                                        {topic}
+                                        {isRecentlyCompleted && <span className="ml-1 text-xs text-yellow-600">(new)</span>}
+                                      </span>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))
+            ) : (
+              // Physics and Biology have direct chapters
+              <div className="grid gap-4 md:grid-cols-2">
+                {filteredChapters.map((chapter, chapterIndex) => {
+                  const chapterId = `${activeSubject}-${chapter.name}`;
+                  const isExpanded = expandedChapters[chapterId];
+                  const chapterProgress = chapter.topics.filter(topic => 
+                    progress[`${activeSubject}-${chapter.name}-${topic}`]
+                  ).length;
+                  
+                  return (
+                    <div key={chapterIndex} className={`subject-${activeSubject.toLowerCase()} bg-white rounded-lg shadow chapter-card`}>
+                      <div 
+                        className="p-4 cursor-pointer flex justify-between items-center"
+                        onClick={() => toggleChapter(activeSubject, chapter.name)}
+                      >
+                        <div>
+                          <h4 className="font-medium">{chapter.name}</h4>
+                          <p className="text-sm text-gray-600">
+                            {chapterProgress} of {chapter.topics.length} topics completed
+                          </p>
+                        </div>
+                        <div className="flex items-center">
+                          <div className="w-24 h-2 bg-gray-200 rounded-full mr-3">
+                            <div 
+                              className={`h-2 rounded-full bg-${activeSubject.toLowerCase()}`}
+                              style={{ width: `${(chapterProgress / chapter.topics.length) * 100}%` }}
+                            ></div>
+                          </div>
+                          <i className={`fas fa-chevron-${isExpanded ? 'up' : 'down'} text-gray-500`}></i>
+                        </div>
+                      </div>
+                      
+                      {isExpanded && (
+                        <div className="border-t p-4">
+                          <ul className="space-y-2">
+                            {chapter.topics.map((topic, topicIndex) => {
+                              const topicId = `${activeSubject}-${chapter.name}-${topic}`;
+                              const isCompleted = progress[topicId];
+                              const isRecentlyCompleted = recentlyCompleted.some(
+                                item => item.subject === activeSubject && 
+                                        item.chapter === chapter.name && 
+                                        item.topic === topic
+                              );
+                              
+                              return (
+                                <li key={topicIndex} className="flex items-start">
+                                  <input
+                                    type="checkbox"
+                                    checked={isCompleted || false}
+                                    onChange={() => toggleTopic(activeSubject, chapter.name, topic)}
+                                    className="mt-1 mr-2 h-5 w-5 text-blue-600 rounded focus:ring-blue-500"
+                                  />
+                                  <span className={`${isCompleted ? "line-through text-gray-500" : "text-gray-800"} ${isRecentlyCompleted ? "bg-yellow-100 px-1 rounded" : ""}`}>
+                                    {topic}
+                                    {isRecentlyCompleted && <span className="ml-1 text-xs text-yellow-600">(new)</span>}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            
+            {((activeSubject !== "Chemistry" && filteredChapters.length === 0) || 
+              (activeSubject === "Chemistry" && filteredChapters.every(c => c.chapters.length === 0))) && (
+              <div className="text-center py-12 bg-white rounded-lg shadow">
+                <i className="fas fa-search text-4xl text-gray-400 mb-4"></i>
+                <h3 className="text-lg font-medium text-gray-700">No matching topics found</h3>
+                <p className="text-gray-500">Try a different search term</p>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

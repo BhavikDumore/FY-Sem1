@@ -1,0 +1,178 @@
+/* //assigment 2 */
+h1{
+ text-align: center;
+color: rgb(0, 178, 249);}
+h3{
+     text-align: center;
+    color: black;}
+
+    #boxo{
+        height: 100px;
+        width: 100px;
+       background-image: url(https://zenprospect-production.s3.amazonaws.com/uploads/pictures/668d09e8b6e59d0001bc2f63/picture);
+       position:absolute;
+       top: 1px;
+       right: 1px;
+       
+       background-size: cover;
+        border-style: solid;
+    }
+
+    #box1{
+        height: 100px;
+        width: 100px;
+        background-image: url(https://img.collegepravesh.com/2017/05/VIT-Pune-Logo.png);
+        position: absolute;
+        top: 1px;
+        left: 1px;         
+        background-size: cover;
+        border-style: solid;
+
+    }
+     #logos{ 
+        height: 30px;
+        background-color: rgb(210, 73, 23);
+        border: solid;
+      
+     }
+     a{
+        margin-right: 250px;
+     }
+ #photo1{
+    height: 500px;
+    width: 100%;
+   background-image: url(SWD.png.jpg);
+    border-style: solid;
+    background-size: cover;
+ }
+
+ #photos1{
+  height: 300px;
+  width: 500px;
+  background-image: url(https://lh7-us.googleusercontent.com/hq4yAlhujL3W_ZUKWX_b80KSMWQFAwlQj0Z4v2eVzIaA2FXgK7gwrPjqxJ4wS27UEGBsyI7HI3pxV_-1n0Bz0pAMA3Nwio3MzFZ7-G96B0NFomS-vbkTLaNsikh6EyDymwzlKID7KEctFn8TZBqk03Y);
+ background-size: cover;
+
+}
+     
+#photos2{
+   height: 300px;
+   width: 500px;
+   background-image: url(https://lh7-us.googleusercontent.com/2_5iioXCVcfP1JIhI7xmt6Hh0UZraODJQBzxUpdLXWQD3W5tiFWocYGR-rx5uO1uKt_bi75lv12vZyvbRs2Y9vK0vukwCi-kcKg03wiDjF5vOruVrZXBs6T4YR4awPg7-7GHK82Uuje9-_IbKWkR7eU);
+  background-size: cover; 
+ 
+ }
+
+ #photos3{
+   height: 300px;
+   width: 500px;
+   background-image: url(https://lh7-us.googleusercontent.com/bJySsDTPNCfbFfZDCxEQpB65NyYi5bMq6B9YxMY1nRA4bI4B2Nb12544ZLVQsfXfiCGFXtv1JXQ6o2Fw_15Zl3HgTuspjQfMcPLv8_XARgiMG3LN25ioGjPw_CkjgyFBKPau1OA4xh9QQHPbzC6fTes);
+  background-size: cover; 
+ 
+ }
+
+ #photos4{
+   height: 300px;
+   width: 500px;
+   background-image: url(https://lh7-us.googleusercontent.com/GqNAY4EHyDiX_UVyXR5kjwfQJMMeg4lhdNyxlkPVGIe9QNWVhhwiLPjAeWV5KsLLVcBOxKSVFVp-Gc_iaPWK9UcI6ciF2VOMSJTjRDvzwbjD0ekjn2BjtWhibemwMVbh8VQEOOIviwhccHvmb1gozm4);
+  background-size: cover; 
+ 
+ }
+
+ #photos5{
+   height: 300px;
+   width: 500px;
+   background-image: url(https://lh7-us.googleusercontent.com/SFtcG5SqCDShkbyfuaeKBhRLHKnz3XcqcmKN5CHOYXKgeLZ0RyCfDgm3wkpPVe0ahlyK0wp0e31bpint5unNOIxbg6hqQ4dPCHyy4eOOdNyvbRCw9H9sBrA7lxHt4rGLoPZBR4Z86-2EMJ1lcNWiSZU);
+  background-size: cover; 
+ 
+ }
+ #photos6 {
+   height: 300px;
+   width: 500px;
+   background-image: url(https://lh7-us.googleusercontent.com/7EkYZ5K0fXULfJnX7SXrYxBqKMGD9VuvtOvw8O0NWbMJIzkBYGLn9g2j4s8Du0JV1_s6YHnmNNhtTuW4c3bf21SWjty4ql0xyBIT_52GIG2D8oozeDDqSxaWGaWQD0mXpCzegbAjHHYs6ST7bU2BQYo);
+   background-size: contain; 
+   background-repeat: no-repeat;
+   background-position: center;
+  
+ }
+ 
+
+ #button{
+   height: 50px;
+   background-color: blue;
+   
+ }
+
+ 
+
+
+#body {
+   font: 100% Helvetica, sans-serif;
+   color: #333;
+ }
+
+ 
+ table {
+   width: 100%;
+   border-collapse: collapse;
+   margin-top: 20px;
+}
+th, td {
+   border: 1px solid #ddd;
+   padding: 10px;
+   text-align: left;
+}
+th {
+   background-color: #007bff;
+   color: white;
+}
+#But {
+   padding: 8px 15px;
+   margin-top: 10px;
+   cursor: pointer;
+   background-color: #28a745;
+   color: white;
+   border: none;
+   border-radius: 5px;
+}
+
+p {
+   display: none; /* Hide paragraph initially */
+   margin: 10px 0;
+   padding: 10px;
+   background-color: #f8f9fa;
+   border-left: 4px solid #007bff;
+}
+
+.faq-container {
+   max-width: 700px;
+   margin: auto;
+   background: white;
+   padding: 20px;
+   border-radius: 10px;
+   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+.faq-item {
+   margin-bottom: 15px;
+   border-bottom: 1px solid #ddd;
+   padding-bottom: 10px;
+}
+.faq-question {
+   font-weight: bold;
+   cursor: pointer;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+.faq-question::after {
+   content: "+";
+   font-size: 20px;
+}
+.faq-answer {
+   display: none;
+   margin-top: 5px;
+   color: #555;
+}
+.faq-question.active::after {
+   content: "-";
+}
+

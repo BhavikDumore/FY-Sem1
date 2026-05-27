@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1734767435 source:c:\users\hp\onedrive\desktop\home\mycproject\main.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	<conio.h>
+
+1734767608 source:c:\users\hp\onedrive\desktop\home\mycproject\pro.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+

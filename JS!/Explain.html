@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Demo</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        p {
+            padding: 10px;
+            background-color: #d9edf7;
+            border: 1px solid #bce8f1;
+            cursor: pointer;
+        }
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+        #wiki {
+            padding: 20px;
+            margin-top: 10px;
+            background-color: #dff0d8;
+            border: 1px solid #c3e6cb;
+        }
+        button {
+            padding: 10px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>jQuery Event & Effects Demo</h2>
+
+   
+        <p id="first">Click or hover on this paragraph.</p>
+        <p id="second">Double-click or hover on this paragraph.</p>
+
+        
+        <button id="but">Fade Out #wiki</button>
+
+        
+        <div id="wiki">This is a content box with an ID of 'wiki'.</div>
+
+        
+        <input type="text" id="inp" placeholder="Type something here">
+        <textarea id="ta" rows="3" placeholder="Text area example"></textarea>
+    </div>
+
+    
+    <script src="Explain.js"></script>
+
+</body>
+</html>

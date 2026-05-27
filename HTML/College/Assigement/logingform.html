@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      h1 {
+      text-align: center;
+      color: rgb(0, 178, 249);
+    }
+
+    h3 {
+      text-align: center;
+      color: black;
+    }
+
+    #boxo {
+      height: 100px;
+      width: 100px;
+      background-image: url(https://zenprospect-production.s3.amazonaws.com/uploads/pictures/668d09e8b6e59d0001bc2f63/picture);
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      background-size: cover;
+      border-style: solid;
+    }
+
+    #box1 {
+      height: 100px;
+      width: 100px;
+      background-image: url(https://img.collegepravesh.com/2017/05/VIT-Pune-Logo.png);
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      background-size: cover;
+      border-style: solid;
+    }
+
+    #logos {
+      height: 30px;
+      background-color: rgb(210, 73, 23);
+      border: solid;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    #studentForm {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      text-align: left;
+      width: 100%;
+    }
+
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      text-align: left;
+      width: 100%;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 200px;
+      cursor: pointer;
+      border: 1px solid #000;
+      background-color: #fff;
+      font-size: 14px;
+      align-items: center;
+    }
+
+    button:hover {
+      background-color: #f0f0f0;
+    }
+
+    .scrollable-list {
+      width: 100%;
+      height: 80px;
+      overflow-y: scroll;
+      border: 1px solid #ccc;
+    }
+
+    .scrollable-list option {
+      padding: 5px;
+    }
+    </style>
+</head>
+<body>
+    <h1>VISHWAKARMA INSTITUTE OF TECHNOLOGY, PUNE</h1>
+    <h3>VIT Social</h3>
+    <div id="boxo"></div>
+    <div id="box1"></div>
+    <div id="logos">
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">What's New</a>
+        <a href="#">Search</a>
+    </div>
+
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+        <div class="form-group col-md-4">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control" id="email" name="email">
+            <span id="emailError" class="error"></span>
+        </div>
+        
+        <div class="form-group col-md-2">
+            <label for="password">Password:</label>
+            <input type="password" class="form-control" id="password" name="password">
+            <span id="passwordError" class="error"></span>
+        </div>
+        
+        <button type="button" class="btn btn-primary" onclick="validateForm()">Login</button>
+    </form>
+      
+    <div id="responseMessage" class="mt-3"></div>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+
+            document.getElementById('passwordError').innerText = "";
+            document.getElementById('emailError').innerText = "";
+
+            const password = document.getElementById('password').value;
+            if (!/^\d{8}$/.test(password)) {
+                document.getElementById('passwordError').innerText = "Password should be an 8-digit number.";
+                isValid = false;
+            }
+
+            const email = document.getElementById('email').value;
+            if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+                document.getElementById('emailError').innerText = "Please enter a valid email.";
+                isValid = false;
+            }
+
+            if (isValid) {
+                document.getElementById("responseMessage").innerHTML = 
+                    `<div class='alert alert-success'>Login successful! Redirecting...</div>`;
+    
+                document.getElementById("loginForm").reset();
+                
+                setTimeout(() => {
+                    window.location.href = "Project.html";
+                }, 2000);
+            }
+
+            return isValid;
+        }
+    </script>
+</body>
+</html

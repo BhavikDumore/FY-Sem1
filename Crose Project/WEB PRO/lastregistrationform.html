@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Majhi Ladki Bahin Yojana</title>
+    <style>
+        .content {
+            width: 70%;
+            margin-left: 10%;
+        }
+
+        .copyright {
+            text-align: center;
+        }
+
+        #logo {
+            height: 94px;
+            width: 460px;
+            background-image: url(cropped-Nari-Shakti-Doot-e1720028049278-1.webp);
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            background-color: #101D42;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            background-color: white;
+            color: black;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            background-color: #ffffff;
+            border-radius: 5px;
+        }
+
+
+        .container {
+            width: 50%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+
+        input[type="file"] {
+            border: none;
+        }
+
+
+        .submit-button {
+            background-color: #bb1d01;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+
+
+        @media screen and (max-width: 768px) {
+            .container {
+                width: 90%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="logo"></div>
+    <nav>
+        <div class="nav-links">
+            <a href="First.html">Home</a>
+            <a href="ladakabhau.html">माझा लाडका भाऊ योजना</a>
+            <a href="https://narishaktidoot.in/ladki-bahin-yojana/">लाडकी बहीण योजना</a>
+            <a href="https://narishaktidoot.in/ladki-bahin-yojana-3-2/">महिला योजना</a>
+            <a href="https://narishaktidoot.in/kalyankari-yojana/">कल्याणकारी योजना</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="vedant.html" id="about-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 style="text-align: center; color: #8B0361;">माझी लाडकी बहीण योजना नोंदणी</h2>
+        <form class="registration-form" action="submit_registration.php" method="POST">
+            <label for="fullName">पूर्ण नाव (आधार कार्ड प्रमाणे):</label>
+            <input type="text" id="fullName" name="fullName" required>
+
+            <label for="fatherHusbandName">पतीचे / वडिलांचे नाव:</label>
+            <input type="text" id="fatherHusbandName" name="fatherHusbandName" required>
+
+            <label for="dob">जन्म दिनांक:</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label for="address">संपूर्ण पत्ता:</label>
+            <textarea id="address" name="address" required></textarea>
+
+            <label for="district">जिल्हा:</label>
+            <input type="text" id="district" name="district" required>
+
+            <label for="mobile">मोबाईल क्रमांक:</label>
+            <input type="tel" id="mobile" name="mobile" required>
+
+            <label for="aadhar">आधार क्रमांक:</label>
+            <input type="text" id="aadhar" name="aadhar" required>
+
+            <label for="maritalStatus">वैवाहिक स्थिती:</label>
+            <select id="maritalStatus" name="maritalStatus" required>
+                <option value="विवाहित">Select</option>
+                <option value="विवाहित">विवाहित</option>
+                <option value="विधवा">विधवा</option>
+                <option value="घटस्फोटीत">घटस्फोटीत</option>
+                <option value="परित्यक्ता">परित्यक्ता</option>
+            </select>
+
+            <label for="bankName">बँकेचे पूर्ण नाव:</label>
+            <input type="text" id="bankName" name="bankName" required>
+
+            <label for="accountNumber">बँक खाते क्रमांक:</label>
+            <input type="text" id="accountNumber" name="accountNumber" required>
+
+            <label for="ifsc">IFSC कोड:</label>
+            <input type="text" id="ifsc" name="ifsc" required>
+
+            <label for="income">वार्षिक उत्पन्न (₹):</label>
+            <input type="text" id="income" name="income" required>
+
+            <label for="documents">कागदपत्रे अपलोड करा:</label>
+            <input type="file" id="documents" name="documents" multiple required>
+
+            <button type="submit" class="submit-button">नोंदणी करा</button>
+        </form>
+    </div>
+
+    <p class="copyright" style="text-align: center;">© 2025 NariShakti Doot • Built with GeneratePress</p>
+</body>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector(".registration-form");
+
+        form.addEventListener("submit", function (event) {
+            let isValid = true;
+
+
+            const fullName = document.getElementById("fullName");
+            const fatherHusbandName = document.getElementById("fatherHusbandName");
+            const dob = document.getElementById("dob");
+            const address = document.getElementById("address");
+            const district = document.getElementById("district");
+            const mobile = document.getElementById("mobile");
+            const aadhar = document.getElementById("aadhar");
+            const maritalStatus = document.getElementById("maritalStatus");
+            const bankName = document.getElementById("bankName");
+            const accountNumber = document.getElementById("accountNumber");
+            const ifsc = document.getElementById("ifsc");
+            const income = document.getElementById("income");
+            const documents = document.getElementById("documents");
+
+
+            if (fullName.value.trim() === "") {
+                alert("कृपया पूर्ण नाव भरा.");
+                isValid = false;
+            }
+
+            if (fatherHusbandName.value.trim() === "") {
+                alert("कृपया पतीचे / वडिलांचे नाव भरा.");
+                isValid = false;
+            }
+
+
+            if (dob.value === "") {
+                alert("कृपया जन्म दिनांक निवडा.");
+                isValid = false;
+            }
+
+
+            if (address.value.trim() === "") {
+                alert("कृपया संपूर्ण पत्ता भरा.");
+                isValid = false;
+            }
+
+
+            if (district.value.trim() === "") {
+                alert("कृपया जिल्हा भरा.");
+                isValid = false;
+            }
+
+
+            if (!/^\d{10}$/.test(mobile.value)) {
+                alert("कृपया वैध 10 अंकी मोबाईल क्रमांक भरा.");
+                isValid = false;
+            }
+
+
+            if (!/^\d{12}$/.test(aadhar.value)) {
+                alert("कृपया वैध 12 अंकी आधार क्रमांक भरा.");
+                isValid = false;
+            }
+
+            if (maritalStatus.value === "Select") {
+                alert("कृपया वैवाहिक स्थिती निवडा.");
+                isValid = false;
+            }
+
+
+            if (bankName.value.trim() === "") {
+                alert("कृपया बँकेचे नाव भरा.");
+                isValid = false;
+            }
+
+
+            if (!/^\d{9,18}$/.test(accountNumber.value)) {
+                alert("कृपया वैध बँक खाते क्रमांक भरा (9-18 अंक).");
+                isValid = false;
+            }
+
+
+            if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc.value)) {
+                alert("कृपया वैध IFSC कोड भरा (उदा. ABCD0123456)");
+                isValid = false;
+            }
+
+
+            if (!/^\d+$/.test(income.value)) {
+                alert("कृपया वार्षिक उत्पन्न योग्य प्रकारे भरा.");
+                isValid = false;
+            }
+
+
+            if (documents.files.length === 0) {
+                alert("कृपया आवश्यक कागदपत्रे अपलोड करा.");
+                isValid = false;
+            }
+
+
+            if (!isValid) {
+                event.preventDefault();
+            }
+        });
+    });
+</script>
+
+</html>

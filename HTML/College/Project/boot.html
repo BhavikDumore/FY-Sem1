@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Bhavik Dumore" subject="WD">
+
+    <title>SWD Club Recruitment Form</title>
+    <!-- Adding Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KyZXEJ03vQvOmB4a3V0JS3DgoBzR0JbBvF3oJ9n4sxz4uYlmhm8URmXZq3brV5QZ" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="projectjavascript.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="projectjavascript.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">VISWAKARAMA INSTITUTE OF TECHNOLOGY, PUNE</h1>
+        <h3 class="text-center">VIT Social</h3>
+
+        <div class="text-center mb-4">
+            <a href="#" class="btn btn-primary">About Us</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=" class="btn btn-secondary">Contact Us</a>
+            <a href="#" class="btn btn-info">Whats new</a>
+            <a href="#" class="btn btn-warning">Whats new</a>
+        </div>
+
+        <div id="photo1" class="text-center mb-5">Connecting People</div>
+
+        <div class="toggle-heading mb-3"><h2>Objective:</h2></div>
+        <div class="faq-answer mb-5">
+            <pre style="font-size: larger; font-style: italic;">Our objective is clear: to create an equal and just society where every individual, irrespective of background, has access to the resources and opportunities needed for a fulfilling life. We believe that even the smallest efforts, when combined, can lead to significant societal change. Upholding the values of empathy and gratitude, we provide students with a platform to give back to society. Our aim is to harness the enthusiasm, courage, and energy of youth towards meaningful causes, forming a community that advocates for inclusion and kindness. In this pursuit, our committee serves as a catalyst for positive change, working tirelessly to address social issues and uplift those in need. We strive to inspire others to join us in our mission, creating a ripple effect of compassion and goodwill.</pre>
+        </div>
+
+        <div class="toggle-heading mb-3"><h2>Vision:</h2></div>
+        <div class="faq-answer mb-5">
+            <pre style="font-size: larger; font-style: italic;">The vision of the Social Welfare and Development Committee is akin to a symphony of compassion, orchestrating harmonious endeavors for a better world. With passion as our conductor, we engage in a medley of activities, sowing seeds of hope in every corner of society. We envision a society where empathy is the cornerstone of interactions, where everyone has equal opportunities to thrive and succeed. Our vision extends beyond the boundaries of our campus, reaching out to the wider community and beyond. We aspire to be agents of change, empowering individuals to realize their full potential and creating a legacy of kindness and social responsibility.</pre>
+        </div>
+
+        <div class="toggle-heading mb-3"><h2>Mission:</h2></div>
+        <div class="faq-answer mb-5">
+            <pre style="font-size: larger; font-style: italic;">Our mission is deeply rooted in the values of service, integrity, and empathy. We are committed to enhancing the well-being and quality of life for all members of our society through a range of initiatives. From organizing skill-building workshops to awareness campaigns and various such activities, we are dedicated to making a tangible difference. Through our actions, we seek to inspire, educate, and empower individuals to become changemakers in their own right. We firmly believe that by investing in social welfare and development, we can build a brighter future for generations to come. Every act of kindness, every moment of empathy, is a step towards a more compassionate and inclusive society.</pre>
+        </div>
+
+        <hr>
+
+        <h2 class="text-center">Members List</h2>
+
+        <div class="mb-3">
+            <input type="text" id="memberName" class="form-control" placeholder="Enter member name" />
+            <input type="text" id="memberRole" class="form-control mt-2" placeholder="Enter member role" />
+            <button id="But" class="btn btn-primary mt-3" onclick="addMember()">Add Member</button>
+        </div>
+
+        <!-- Using Bootstrap Grid for the table -->
+        <div class="members-table">
+            <div class="row mb-3">
+                <div class="col-1"><b>#</b></div>
+                <div class="col-5"><b>Name</b></div>
+                <div class="col-4"><b>Role</b></div>
+                <div class="col-2"><b>Action</b></div>
+            </div>
+            <div id="membersTable" class="row">
+                <!-- Members will be dynamically added here -->
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>FLAGSHIP EVENTS:</h2>
+        <div class="mb-4">
+            <div class="mb-2"><b>Police Mitra:</b> Brief description of the said event: Police Mitra is dedicated to serving the policemen...</div>
+            <div class="mb-2"><b>Blood-D:</b> Brief description of the said event: BLOOD-D inspires blood donation...</div>
+            <div class="mb-2"><b>Aatmabodh:</b> Brief description of the said event: Aatmabodh helps senior citizens overcome tech misconceptions...</div>
+            <div class="mb-2"><b>NSS Camp:</b> Brief description of the said event: The NSS Camp represents a pivotal event...</div>
+            <div class="mb-2"><b>Utkarsh:</b> Brief description of the said event: UTKARSH offers underprivileged children opportunities to learn...</div>
+            <div class="mb-2"><b>Animal Rescue:</b> Brief description of the said event: The animal rescue event encompasses initiatives designed to tackle animal welfare...</div>
+        </div>
+
+        <hr>
+
+        <div class="faq-container mb-4">
+            <h2>Social Welfare Department FAQ</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is the Social Welfare Department?</div>
+                <div class="faq-answer">The Social Welfare Department works towards the upliftment of underprivileged communities...</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Who can benefit from SWD services?</div>
+                <div class="faq-answer">Individuals from economically weaker sections, marginalized communities...</div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="https://www.vit.edu/index.php/campus-life/social-activities#" target="_blank" class="btn btn-info mb-3">Click here to know more</a>
+            <a href="Assigment3.html" target="_blank" class="btn btn-danger mb-3">Click here to apply</a>
+            <a href="index.html" class="btn btn-success mb-3">Click here to see VIT campus</a>
+        </div>
+
+        <div id="section1" class="text-center">
+            <h1>Thank You!</h1>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $(".faq-question").click(function(){
+                $(this).toggleClass("active");
+                $(this).next(".faq-answer").slideToggle();
+            });
+        });
+    </script>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pzjw8f+ua7Kw1TIq0qVv2l2+20Vg5i5gqJ2iRtMwKXaakOImSFi2kQAmg2iUu0Fo" crossorigin="anonymous"></script>
+</body>
+</html>

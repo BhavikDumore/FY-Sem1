@@ -1,0 +1,94 @@
+#logo {
+  height: 94px;
+  width: 460px;
+  background-image: url(cropped-Nari-Shakti-Doot-e1720028049278-1.webp);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  background-color: #101D42;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 16px;
+}
+
+nav a:hover {
+  background-color: aliceblue;
+  color: black;
+}
+
+.nav-links {
+  display: flex;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+}
+
+.container {
+
+  align-items: center;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: #1a73e8;
+  color: #ffffff;
+  border: none;
+  height: 40px;
+  width: 300px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0c54b0;
+  color: white;
+  text-decoration: underline;
+}
+
+ul li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.5;
+}
+
+#Last {
+  font-size: larger;
+}
+
+.navin h2:hover {
+  color: skyblue
+}
